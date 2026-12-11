@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AccessLens · Review Intelligence</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a href="#dashboard" class="brand"><span class="logo">AL</span><span><strong>AccessLens</strong><small>REVIEW INTELLIGENCE</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <button class="nav active" data-tab="dashboard"><span>◫</span> Dashboard</button>
+    <button class="nav" data-tab="upload"><span>↑</span> Dataset &amp; analysis</button>
+    <button class="nav" data-tab="reviews"><span>≡</span> Review explorer</button>
+    <button class="nav" data-tab="predict"><span>✦</span> Review analyzer</button>
+    <button class="nav" data-tab="method"><span>?</span> Methodology</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> Local &amp; private<p>Data Science · Game Accessibility</p><small>Research system v1.0</small></div>
+</aside>
+<main>
+<header class="top"><span>RESEARCH WORKSPACE <span class="crumb">/</span> <b id="page-name">Overview</b></span><button class="small-btn" id="export" disabled>↓ Export report</button></header>
+<section id="dashboard" class="page">
+ <div class="hero"><div><div class="eyebrow"><span class="status-dot"></span> PLAYER FEEDBACK ANALYTICS</div><h1>Understand what<br> players are saying.</h1><p>Explore accessibility-related game reviews and sentiment from your research dataset.</p></div><button class="primary" data-open="upload">Analyze a dataset ↗</button></div>
+ <div id="notice" class="notice"><b>Notebook reference snapshot</b> · Your recorded Colab results, not a new analysis. Upload your CSV to explore individual reviews and produce live results.</div>
+ <div class="stat-grid" id="metrics"></div>
+ <div class="panel target"><div><h3>Research collection target</h3><p id="target-label"></p></div><div class="progress-track"><div id="progress"></div></div></div>
+ <div class="section-head"><h2>Analysis overview</h2><div id="scope-control" class="segments"><button class="selected" data-scope="accessibility">Accessibility matches</button><button data-scope="all">All reviews</button></div></div>
+ <div class="chart-grid">
+   <div class="panel"><span class="overline">SENTIMENT</span><h3>Sentiment distribution</h3><p id="sentiment-desc">Positive, negative and neutral reviews</p><div id="sentiment-chart"></div></div>
+   <div class="panel"><span class="overline">GAME ANALYSIS</span><h3>Top games by review count</h3><p>Games with the most reviews in this scope</p><div id="game-chart"></div></div>
+   <div class="panel"><span class="overline">REVIEW HISTORY</span><h3>Reviews by year</h3><p>Distribution across recorded review years</p><div id="year-chart"></div></div>
+   <div class="panel"><span class="overline">KEYWORD MATCHING</span><h3>Top accessibility keywords</h3><p>Number of reviews mentioning each keyword</p><div id="keyword-chart"></div></div>
+ </div>
+ <div class="panel section-panel"><span class="overline">GAME SENTIMENT</span><h3>Sentiment by top games</h3><p>Positive, negative and neutral classifications for the top 10 games.</p><div id="game-sentiment-chart"></div></div>
+ <div class="panel section-panel"><span class="overline">ACCESSIBILITY FEATURES</span><h3>Sentiment by accessibility topic</h3><p>Individual reviews can match more than one topic.</p><div id="topic-chart"></div></div>
+ <div class="panel section-panel"><span class="overline">TEXT MINING</span><h3>Common review words</h3><p>Most frequent words after English stop-word removal.</p><div id="word-chart" class="words"></div></div>
+</section>
+<section id="upload" class="page hidden">
+ <div class="page-head"><div class="eyebrow">DATASET MANAGEMENT</div><h1>Analyze your data</h1><p>Upload one or more CSV datasets. AccessLens cleans, filters, and classifies the reviews automatically.</p></div>
+ <div class="chart-grid"><div class="panel"><h3>Upload CSV files</h3><p>Required columns: <code>title</code>, <code>user_review</code>. Optional: <code>review_id</code>, <code>year</code>.</p>
+ <label id="drop-zone" class="drop" for="files"><span class="upload-icon">↑</span><b>Click to browse or drop CSV files</b><small>CSV · Multiple files supported · 100 MB request limit</small></label><input type="file" id="files" accept=".csv,text/csv" multiple hidden><div id="file-list" class="file-list">No files selected.</div>
+ <div class="actions"><button class="secondary" id="demo">Use synthetic sample</button><a href="/sample.csv" download class="textlink">Download sample CSV</a></div></div>
+ <div class="panel"><h3>Analysis settings</h3><label for="model">Sentiment method</label><select id="model"><option value="vader_raw">VADER · Original review (final export)</option><option value="vader_clean">VADER · Cleaned review</option><option value="textblob">TextBlob · Cleaned review</option></select><label for="threshold">Neutral threshold</label><input id="threshold" type="number" min="0" max="1" step="0.01" value="0.05"><small class="muted">Scores at ± threshold or beyond are positive/negative. Zero is neutral.</small><label for="target">Accessibility review target</label><input type="number" id="target" min="1" max="1000000" value="1000"><button class="primary full" id="run">Run analysis →</button><p id="run-status" role="status"></p></div></div>
+ <div class="panel section-panel"><h3>Data quality report</h3><p id="quality-text">Run an analysis to see missing values, blank reviews, duplicates, and cleaned dataset totals.</p><div id="quality-grid"></div></div>
+</section>
+<section id="reviews" class="page hidden">
+ <div class="page-head"><div class="eyebrow">REVIEW EXPLORER</div><h1>Explore player feedback</h1><p>Read original player reviews, access keyword matches, and inspect sentiment scores.</p></div>
+ <div class="panel"><div id="review-empty" class="notice">Upload a dataset first. The notebook snapshot does not contain the original full review records.</div><div class="filter-grid"><label>Search reviews<input id="search" placeholder="Search review text or game"></label><label>Scope<select id="review-scope"><option value="accessibility">Accessibility matches</option><option value="all">All reviews</option></select></label><label>Game<select id="game-filter"><option value="">All games</option></select></label><label>Sentiment<select id="sentiment-filter"><option value="">All sentiments</option><option>Positive</option><option>Negative</option><option>Neutral</option></select></label><label>Topic<select id="topic-filter"><option value="">All topics</option></select></label></div><div class="table-tools"><span id="result-count">0 reviews</span><button id="download-filtered" class="small-btn" disabled>↓ Filtered CSV</button></div><div class="table-wrap"><table><thead><tr><th>Game / year</th><th>Player review</th><th>Sentiment</th><th>Score</th><th>Matched topics</th></tr></thead><tbody id="review-body"></tbody></table></div><div class="pagination"><button class="small-btn" id="prev">← Previous</button><span id="page-count">Page 1 of 1</span><button class="small-btn" id="next">Next →</button></div></div>
+</section>
+<section id="predict" class="page hidden">
+ <div class="page-head"><div class="eyebrow">SENTIMENT CLASSIFIER</div><h1>Analyze a single review</h1><p>Enter a review to preview the same sentiment and accessibility matching used in the dataset pipeline.</p></div>
+ <div class="chart-grid"><div class="panel"><h3>Review text</h3><label for="review-text">Paste or type a player review</label><textarea id="review-text" rows="9" maxlength="20000" placeholder="The subtitle options are helpful but the controls are difficult to remap..."></textarea><button class="primary full" id="classify">Analyze review →</button><p id="predict-status" role="status"></p></div><div class="panel"><h3>Analysis result</h3><p id="predict-method">Uses the selected dataset settings.</p><div id="predict-result" class="prediction-empty">Enter a review to get started.</div></div></div>
+</section>
+<section id="method" class="page hidden">
+ <div class="page-head"><div class="eyebrow">RESEARCH METHODOLOGY</div><h1>How it works</h1><p>Built from the original Google Colab accessibility review workflow.</p></div>
+ <div class="panel"><h3>Analysis pipeline</h3><ol class="steps"><li><b>Import and validate.</b> Read game review CSV files and check the required columns.</li><li><b>Clean.</b> Trim review text, drop missing or blank reviews, and remove duplicate review texts. Missing years remain in the dataset.</li><li><b>Filter.</b> Screen using the 25 accessibility terms from the notebook. Keyword matches are candidates, not verified accessibility reviews.</li><li><b>Classify.</b> VADER scores the original or cleaned text; TextBlob scores cleaned text. Default is original text with ±0.05 thresholds, matching the final notebook export.</li><li><b>Summarize.</b> Group by game, year, topic, and sentiment; count keywords and common words.</li><li><b>Export.</b> Download the analyzed reviews, summary tables, and metadata.</li></ol><div class="notice"><b>Research limitation:</b> Substring matching can retrieve unrelated uses of words like “blind.” The models estimate sentiment for the entire review, not necessarily the accessibility feature. Manually validate matches and do not present automated labels as ground truth. No trained-model accuracy is claimed.</div></div>
+ <div class="panel section-panel"><h3>Original notebook</h3><p>In the reference snapshot: 8,045 imported, 8,042 cleaned, and 102 keyword-matched reviews; 898 more were needed to reach the 1,000 target. The recorded VADER raw result on matches was 76 positive, 26 negative, 0 neutral. The raw all-review counts shown used a zero threshold, so they are not directly comparable with the match counts. Results will recalculate using one consistent method and threshold when a CSV is uploaded.</p><a class="textlink" href="https://colab.research.google.com/drive/1dpqIRW91a9xhobuu2wcYuiQvBSsvSOvx" target="_blank" rel="noopener noreferrer">Open source Colab notebook ↗</a></div>
+</section>
+<footer>AccessLens <span>·</span> Game Accessibility &amp; Sentiment Analysis <span>·</span> Local research tool</footer>
+</main></div>
+</body></html>

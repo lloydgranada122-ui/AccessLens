@@ -1,0 +1,2 @@
+vaderSentiment==3.3.2
+textblob==0.20.1
